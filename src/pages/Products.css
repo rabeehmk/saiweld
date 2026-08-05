@@ -117,11 +117,13 @@
 
 .full-product-img {
   height: 220px;
+  background: #ffffff !important;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   overflow: hidden;
+  border-bottom: 1px solid var(--gray-200);
 }
 
 /* Real product image */

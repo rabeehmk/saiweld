@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import './About.css';
 import './Contact.css';
+import { machineCatalogue } from '../data/catalog';
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -36,7 +37,7 @@ export default function Contact() {
           <span className="page-hero-tag">Get In Touch</span>
           <h1>Contact <span>Ess Square</span> Enterprises</h1>
           <p>
-            Have a question about a product? Need a quote? Our team is ready to help you 
+            Have a question about a product? Need a quote? Our team is ready to help you
             find the perfect welding solution for your needs.
           </p>
         </div>
@@ -54,8 +55,8 @@ export default function Contact() {
               </h2>
               <div className="orange-divider" style={{ margin: '16px 0' }}></div>
               <p className="contact-info-desc">
-                Visit our store in Ernakulam or contact us via phone and email. 
-                Our expert team will assist you in finding the right welding equipment 
+                Visit our store in Ernakulam or contact us via phone and email.
+                Our expert team will assist you in finding the right welding equipment
                 and industrial solutions at the best prices in Kerala.
               </p>
 
@@ -83,6 +84,20 @@ export default function Contact() {
                     <span className="contact-card-value">esssquare@esssquare.com</span>
                   </div>
                 </a>
+
+                <a
+                  href={machineCatalogue.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-card"
+                  id="contact-catalogue-link"
+                >
+                  <div className="contact-card-icon">📄</div>
+                  <div className="contact-card-text">
+                    <span className="contact-card-label">{machineCatalogue.label}</span>
+                    <span className="contact-card-value">View / Download PDF</span>
+                  </div>
+                </a>
               </div>
 
               <div className="hours-box">
@@ -93,7 +108,7 @@ export default function Contact() {
                 </div>
                 <div className="hours-row">
                   <strong>Saturday</strong>
-                  <span>9:30 AM – 5:00 PM</span>
+                  <span>9:30 AM – 6:00 PM</span>
                 </div>
                 <div className="hours-row">
                   <strong>Sunday</strong>
@@ -158,7 +173,6 @@ export default function Contact() {
                     >
                       <option value="">Select a product category...</option>
                       <option value="welding-machines">Welding Machines (ARC / MIG)</option>
-                      <option value="power-tools">Power Tools (KEN Brand)</option>
                       <option value="v-belts">Industrial V-Belts (Endura)</option>
                       <option value="consumables">Welding Consumables</option>
                       <option value="safety">Safety Products</option>
@@ -197,7 +211,7 @@ export default function Contact() {
                   <span className="form-success-icon">✅</span>
                   <h4>Enquiry Sent Successfully!</h4>
                   <p>
-                    Thank you for contacting Ess Square Enterprises. 
+                    Thank you for contacting Ess Square Enterprises.
                     Our team will reach out to you shortly at your provided number.
                   </p>
                   <button
@@ -225,7 +239,7 @@ export default function Contact() {
           <div className="map-placeholder">
             <div className="map-icon">📍</div>
             <p className="map-address">Ess Square Enterprises</p>
-            <p className="map-address-sub">Ernakulam, Kerala, India — PIN 682001</p>
+            <p className="map-address-sub">Ernakulam, Kerala, India — PIN 682017</p>
             <a
               href="https://esssquare.nowfloats.com/mapview/9-97938675472206/76-2956657206238"
               target="_blank"

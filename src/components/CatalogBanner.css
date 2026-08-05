@@ -1,0 +1,60 @@
+.catalog-banner {
+  background: linear-gradient(135deg, #fff8f0 0%, #fff3e0 100%);
+  border-top: 1px solid rgba(255, 140, 0, 0.12);
+  border-bottom: 1px solid rgba(255, 140, 0, 0.12);
+  padding: 36px 0;
+}
+
+.catalog-banner-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.catalog-banner-icon {
+  font-size: 2.5rem;
+  flex-shrink: 0;
+}
+
+.catalog-banner-text {
+  flex: 1;
+  min-width: 220px;
+}
+
+.catalog-banner-text h3 {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.catalog-banner-text p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.catalog-banner-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.catalog-download-btn {
+  background: var(--white);
+}
+
+@media (max-width: 768px) {
+  .catalog-banner-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .catalog-banner-actions {
+    justify-content: center;
+    width: 100%;
+  }
+}

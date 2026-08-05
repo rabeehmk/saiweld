@@ -1,6 +1,14 @@
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import './Home.css';
+import BrandScroller from '../components/BrandScroller';
+import { machineCatalogue } from '../data/catalog';
 import weldingPartnerImg from '../assets/welding_partner.png';
+import slideWelder1 from '../assets/slide_welder1.jpg';
+import slideWelder2 from '../assets/slide_welder2.jpg';
+import slideWelder3 from '../assets/slide_welder3.jpg';
+import homeAboutWelder1 from '../assets/home_about_welder1.jpg';
+import homeAboutWelder2 from '../assets/home_about_welder2.jpg';
 
 const featuredProducts = [
   {
@@ -29,11 +37,11 @@ const featuredProducts = [
   },
   {
     id: 4,
-    category: 'Power Tools',
-    name: 'KEN Power Tools',
-    desc: 'Professional grade sander, angle grinder, polisher, and cutter tools range.',
-    image: '/products/ken_grinder.png',
-    bg: 'linear-gradient(135deg, #ede7f6, #d1c4e9)',
+    category: 'Welding Machines',
+    name: 'SAI WELD ARC 200',
+    desc: 'High-performance compact ARC welding machine, lightweight and efficient for everyday tasks.',
+    image: '/products/sai_arc200.jpg',
+    bg: 'linear-gradient(135deg, #fff3e0, #ffe0b2)',
   },
   {
     id: 5,
@@ -57,7 +65,7 @@ const whyFeatures = [
   {
     icon: '🏆',
     title: 'Authorized Dealer',
-    desc: 'Official authorized dealer for SaiWeld, KEN Power Tools and other premium industrial brands in Kerala.',
+    desc: 'Official authorized dealer for SaiWeld and other premium industrial brands in Kerala.',
   },
   {
     icon: '🚚',
@@ -76,48 +84,103 @@ const whyFeatures = [
   },
 ];
 
-const brands = [
-  { icon: '⚡', name: 'SaiWeld' },
-  { icon: '🔧', name: 'KEN Tools' },
-  { icon: '⚙️', name: 'Endura' },
-  { icon: '🔩', name: 'Koreweld' },
-  { icon: '🛡️', name: 'Unbrako' },
-  { icon: '🔬', name: 'Schifler' },
-];
+
+
+const slides = [slideWelder1, slideWelder2, slideWelder3];
 
 export default function Home() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <main>
       {/* HERO */}
       <section className="hero" id="hero">
-        <div className="hero-bg-image" aria-hidden="true"></div>
         <div className="hero-overlay" aria-hidden="true"></div>
         <div className="hero-particles" aria-hidden="true">
           {[1,2,3,4,5,6].map(n => <div key={n} className="particle"></div>)}
         </div>
 
         <div className="hero-content">
+          {/* Left Column: Visual Slideshow Frame */}
+          <div className="hero-visual-slideshow">
+            {slides.map((slide, index) => (
+              <div
+                key={index}
+                className={`hero-slide ${index === currentSlide ? 'active' : ''}`}
+                style={{ backgroundImage: `url(${slide})` }}
+              ></div>
+            ))}
+            <div className="slide-frame-overlay"></div>
+          </div>
+
+          {/* Right Column: Hero Text */}
           <div className="hero-text">
             <div className="hero-badge">
               <span className="hero-badge-dot"></span>
               Kerala's #1 Welding Equipment Dealer
             </div>
             <h1 className="hero-title">
-              Authorized
-              <span className="highlight">Welding Equipment</span>
-              Distributor in Kerala
+              Ess Square
+              <span className="highlight">Enterprises</span>
             </h1>
             <p className="hero-subtitle">
-              Authorized dealer of SaiWeld welding machines, power tools, industrial V-belts, 
-              welding consumables and safety products — serving all of Kerala from Kochi.
+              Welcome to Kerala's leading authorized dealer of SaiWeld welding machines, 
+              Endura industrial V-belts, welding consumables, and safety products. 
+              Proudly serving Ernakulam and all of Kerala with premium support for over 25 years.
             </p>
             <div className="hero-actions">
               <Link to="/products" className="btn-primary" id="hero-products-btn">
                 Explore Products →
               </Link>
-              <Link to="/contact" className="btn-secondary" style={{ color: 'rgba(255,255,255,0.9)', borderColor: 'rgba(255,255,255,0.4)' }} id="hero-contact-btn">
-                Get in Touch
-              </Link>
+              <a
+                href={machineCatalogue.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
+                id="hero-catalogue-btn"
+              >
+                📄 {machineCatalogue.label}
+              </a>
+              <a href="tel:+919447053315" className="btn-secondary btn-call" id="hero-call-btn">
+                📞 Call Sales
+              </a>
+              <a 
+                href="https://wa.me/919447053315?text=Hi%20Ess%20Square%20Enterprises%2C%20I%27m%20interested%20in%20your%20welding%20products." 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="btn-whatsapp" 
+                id="hero-whatsapp-btn"
+              >
+                💬 WhatsApp
+              </a>
+              <button 
+                onClick={() => window.dispatchEvent(new Event('open-chatbot'))} 
+                className="btn-chat" 
+                id="hero-chat-btn"
+              >
+                🤖 Ask Assistant
+              </button>
+            </div>
+            
+            <div className="hero-contact-strip">
+              <span className="hero-contact-item">
+                <span className="contact-icon">📞</span> +91 94470 53315
+              </span>
+              <span className="hero-contact-divider">•</span>
+              <span className="hero-contact-item">
+                <span className="contact-icon">✉️</span> esssquare@esssquare.com
+              </span>
+              <span className="hero-contact-divider">•</span>
+              <span className="hero-contact-item">
+                <span className="contact-icon">📍</span> Ernakulam, Kerala
+              </span>
             </div>
 
             <div className="hero-stats">
@@ -130,7 +193,7 @@ export default function Home() {
                 <span className="stat-label">Top Brands</span>
               </div>
               <div className="stat-item">
-                <span className="stat-number">15+</span>
+                <span className="stat-number">25+</span>
                 <span className="stat-label">Years Trust</span>
               </div>
               <div className="stat-item">
@@ -139,45 +202,12 @@ export default function Home() {
               </div>
             </div>
           </div>
-
-          {/* Hero Visual Card */}
-          <div className="hero-visual">
-            <div className="hero-card-stack">
-              <div className="hero-card-bg"></div>
-              <div className="hero-main-card">
-                <div className="hero-card-icon">⚡</div>
-                <h3 className="hero-card-title">Sai Weld Expert</h3>
-                <p className="hero-card-desc">
-                  Complete range of professional welding machines and industrial equipment
-                </p>
-                <div className="hero-card-tags">
-                  <span className="hero-tag">MIG Welding</span>
-                  <span className="hero-tag">ARC Welding</span>
-                  <span className="hero-tag">Power Tools</span>
-                  <span className="hero-tag">V-Belts</span>
-                </div>
-              </div>
-
-              <div className="floating-badge badge-1">
-                <div className="badge-icon">🏆</div>
-                <div>
-                  <div className="badge-text">Top Rated</div>
-                  <div className="badge-sub">Kerala Dealer</div>
-                </div>
-              </div>
-
-              <div className="floating-badge badge-2">
-                <div className="badge-icon">✅</div>
-                <div>
-                  <div className="badge-text">Authorized</div>
-                  <div className="badge-sub">Dealer Partner</div>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
 
       </section>
+
+      {/* BRAND SCROLLER — below hero */}
+      <BrandScroller sectionId="brand-partners-hero" />
 
       {/* SERVICES STRIP */}
       <section className="services-strip">
@@ -196,6 +226,61 @@ export default function Home() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* ABOUT SECTION */}
+      <section className="section home-about" id="home-about">
+        <div className="container">
+          <div className="about-grid-layout">
+            <div className="about-content-col">
+              <span className="section-tag">About Ess Square</span>
+              <h2 className="section-title" style={{ textAlign: 'left', marginTop: '12px' }}>
+                Your Trusted <span>Industrial Partner</span> in Kerala
+              </h2>
+              <div className="orange-divider" style={{ margin: '16px 0' }}></div>
+              <p className="about-paragraph">
+                <strong>Ess Square Enterprises</strong> has been the leading welding equipment and industrial product dealer in Kerala for over 25 years. Headquartered in Ernakulam, we cater to fabricating units, industries, and retail shops across all 14 districts.
+              </p>
+              <p className="about-paragraph">
+                We are proud authorized dealers of premium brands like <strong>SaiWeld</strong> (heavy-duty welding machines), <strong>Endura</strong> (industrial V-belts), <strong>Ador & Koreweld</strong> (consumables), and <strong>Schifler</strong> (power drilling solutions), ensuring that you get only genuine, certified products with full manufacturer support.
+              </p>
+              <div className="about-content-images">
+                <div className="about-content-img-box">
+                  <img src={homeAboutWelder1} alt="Precision Welding" className="about-content-img" />
+                </div>
+                <div className="about-content-img-box">
+                  <img src={homeAboutWelder2} alt="Workshop Fabrication" className="about-content-img" />
+                </div>
+              </div>
+              <div style={{ marginTop: '24px' }}>
+                <Link to="/about" className="btn-primary" id="home-about-learn-more">
+                  Read Our Story →
+                </Link>
+              </div>
+            </div>
+
+            <div className="about-highlights-col">
+              <div className="highlights-grid">
+                <div className="h-box">
+                  <span className="h-num">500+</span>
+                  <span className="h-label">Products Stocked</span>
+                </div>
+                <div className="h-box">
+                  <span className="h-num">25+</span>
+                  <span className="h-label">Years of Experience</span>
+                </div>
+                <div className="h-box">
+                  <span className="h-num">1000+</span>
+                  <span className="h-label">Satisfied Clients</span>
+                </div>
+                <div className="h-box">
+                  <span className="h-num">14</span>
+                  <span className="h-label">Districts Covered</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -234,10 +319,19 @@ export default function Home() {
             ))}
           </div>
 
-          <div style={{ textAlign: 'center', marginTop: '48px' }}>
+          <div style={{ textAlign: 'center', marginTop: '48px', display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link to="/products" className="btn-primary" id="view-all-products-btn">
               View All Products →
             </Link>
+            <a
+              href={machineCatalogue.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+              id="home-catalogue-btn"
+            >
+              📄 {machineCatalogue.label}
+            </a>
           </div>
         </div>
       </section>
@@ -251,7 +345,7 @@ export default function Home() {
                 <img src={weldingPartnerImg} className="why-img" alt="SaiWeld Welding Partner" />
               </div>
               <div className="why-badge-floating">
-                <div className="why-badge-num">15+</div>
+                <div className="why-badge-num">25+</div>
                 <div className="why-badge-label">Years of Experience</div>
               </div>
             </div>
@@ -263,7 +357,7 @@ export default function Home() {
               </h2>
               <div className="orange-divider" style={{ margin: '16px 0' }}></div>
               <p className="section-desc" style={{ textAlign: 'left', maxWidth: 'none', marginBottom: '0' }}>
-                With over 15 years of serving industries across Kerala, Ess Square Enterprises 
+                With over 25 years of serving industries across Kerala, Ess Square Enterprises 
                 has established itself as the most reliable industrial equipment dealer in Ernakulam.
               </p>
 
@@ -289,20 +383,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* BRANDS */}
-      <section className="brands-section" id="brands">
-        <div className="container">
-          <p className="brands-title">Our Trusted Brands & Partners</p>
-          <div className="brands-row">
-            {brands.map((brand, i) => (
-              <div key={i} className="brand-chip">
-                <span className="brand-chip-icon">{brand.icon}</span>
-                {brand.name}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* BRAND SCROLLER */}
+      <BrandScroller />
 
       {/* CTA */}
       <section className="cta-section" id="cta">

@@ -42,6 +42,7 @@ export default function Navbar() {
     { label: 'Home', to: '/' },
     { label: 'About', to: '/about' },
     { label: 'Products', to: '/products' },
+    { label: 'Gallery', to: '/gallery' },
   ];
 
   return (
@@ -49,9 +50,9 @@ export default function Navbar() {
       <div className="navbar-inner">
         {/* Logo */}
         <Link to="/" className="navbar-logo" id="navbar-logo-link">
-          <img src={logoImg} className="logo-img" alt="SaiWeld Logo" />
+          <img src={logoImg} className="logo-img" alt="Sai Weld Logo" />
           <div className="logo-text">
-            <span className="logo-title">SaiWeld</span>
+            <span className="logo-title">Sai Weld</span>
             <span className="logo-sub">Ess Square Enterprises</span>
           </div>
         </Link>

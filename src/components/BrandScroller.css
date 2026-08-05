@@ -1,0 +1,203 @@
+/* ===== BRAND SCROLLER SECTION ===== */
+
+.brand-scroller-section {
+  padding: 80px 0 90px;
+  background: linear-gradient(180deg, #fff8f0 0%, #ffffff 40%, #fff3e0 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-scroller-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #FF8C00, #FF4500, #FF8C00, transparent);
+  opacity: 0.6;
+}
+
+.brand-scroller-section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #FF8C00, #FF4500, #FF8C00, transparent);
+  opacity: 0.6;
+}
+
+/* Header */
+.brand-scroller-header {
+  text-align: center;
+  padding: 0 24px;
+  margin-bottom: 52px;
+}
+
+.brand-scroller-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-top: 12px;
+  margin-bottom: 0;
+  line-height: 1.2;
+}
+
+.brand-scroller-title span {
+  color: var(--primary);
+}
+
+.brand-scroller-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  max-width: 540px;
+  margin: 12px auto 0;
+  line-height: 1.75;
+}
+
+/* Track container */
+.brand-scroller-track-container {
+  position: relative;
+  overflow: hidden;
+  padding: 12px 0;
+}
+
+/* Fade overlays on left/right edges */
+.scroller-fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.scroller-fade-left {
+  left: 0;
+  background: linear-gradient(to right, #fff8f0 0%, transparent 100%);
+}
+
+.scroller-fade-right {
+  right: 0;
+  background: linear-gradient(to left, #fff3e0 0%, transparent 100%);
+}
+
+/* Scrolling track */
+.brand-scroller-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  animation: brandScroll 28s linear infinite;
+  will-change: transform;
+}
+
+.brand-scroller-track:hover {
+  animation-play-state: paused;
+}
+
+/* Individual logo card */
+.brand-logo-card {
+  flex: 0 0 auto;
+  width: 210px;
+  height: 110px;
+  background: var(--white);
+  border-radius: 16px;
+  border: 1.5px solid rgba(255, 140, 0, 0.12);
+  box-shadow: 0 2px 16px rgba(255, 140, 0, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 20px;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-logo-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,140,0,0.04) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  border-radius: 16px;
+}
+
+.brand-logo-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 12px 36px rgba(255, 140, 0, 0.2);
+  border-color: rgba(255, 140, 0, 0.4);
+}
+
+.brand-logo-card:hover::before {
+  opacity: 1;
+}
+
+/* Logo image */
+.brand-logo-img {
+  max-width: 100%;
+  max-height: 75px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: grayscale(10%) contrast(1.05);
+  transition: filter 0.35s ease, transform 0.35s ease;
+}
+
+.brand-logo-card:hover .brand-logo-img {
+  filter: grayscale(0%) contrast(1.1);
+  transform: scale(1.05);
+}
+
+/* Infinite scroll keyframe */
+@keyframes brandScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    /* Move exactly 1/3 of the total width (one full set of logos) */
+    transform: translateX(calc(-33.333%));
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .brand-scroller-section {
+    padding: 60px 0 70px;
+  }
+
+  .brand-scroller-header {
+    margin-bottom: 40px;
+  }
+
+  .brand-logo-card {
+    width: 160px;
+    height: 90px;
+    padding: 12px 14px;
+  }
+
+  .brand-logo-img {
+    max-height: 58px;
+  }
+
+  .scroller-fade {
+    width: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-logo-card {
+    width: 140px;
+    height: 80px;
+    padding: 10px 12px;
+  }
+
+  .brand-logo-img {
+    max-height: 50px;
+  }
+}
